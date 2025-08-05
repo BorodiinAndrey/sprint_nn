@@ -8,7 +8,7 @@ class TestLoginUser:
 
     @allure.title("Проверка успешной авторизации ранее зарегистрированного пользователя")
     def test_login_user_success(self, user_payload):
-        status_code, response_body = CreateUser.post_create_user(payload=user_payload)
+        _, response_body = CreateUser.post_create_user(payload=user_payload)
 
         payload = {
             "email": response_body["user"]["email"],
