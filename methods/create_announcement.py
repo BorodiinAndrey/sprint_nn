@@ -1,5 +1,4 @@
 import requests
-
 from data.endpoints import BASE_URL, CREATE_ANNOUNCEMENT
 
 

@@ -4,7 +4,6 @@ from data.patch_announcement_data import ANNOUNCEMENT_PATCH_DATA, PATCH_OTHER_US
 from helper.helper_user import create_user_password, create_user_email
 from methods.create_announcement import CreateAnnouncement
 from methods.create_user import CreateUser
-from methods.login_user import LoginUser
 from methods.patch_announcement import PatchAnnouncement
 
 
@@ -14,14 +13,8 @@ class TestPatchAnnouncement:
     @allure.title("Проверка успешного редактирования любого поля объявления")
     def test_patch_announcement(self, user_payload):
         _, response_body = CreateUser.post_create_user(payload=user_payload)
+        token = response_body["access_token"]["access_token"]
 
-        payload = {
-            "email": response_body["user"]["email"],
-            "password": user_payload["password"]
-        }
-
-        _, user_response_body = LoginUser.post_login_user(payload=payload)
-        token = user_response_body["token"]["access_token"]
         _, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=ANNOUNCEMENT_DATA)
         announcement_id = announcement_response_body["id"]
 

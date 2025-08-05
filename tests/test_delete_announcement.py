@@ -1,11 +1,9 @@
 import allure
-
 from data.create_announcement_data import ANNOUNCEMENT_DATA
 from data.delete_announcement_data import DELETE_MESSAGE
 from methods.create_announcement import CreateAnnouncement
 from methods.create_user import CreateUser
 from methods.delete_announcement import DeleteAnnouncement
-from methods.login_user import LoginUser
 
 
 @allure.feature("Тесты на удаление объявление")
@@ -14,14 +12,8 @@ class TestDeleteAnnouncement:
     @allure.title("Проверка успешного удаления объявления")
     def test_delete_announcement_success(self, user_payload):
         _, response_body = CreateUser.post_create_user(payload=user_payload)
+        token = response_body["access_token"]["access_token"]
 
-        payload = {
-            "email": response_body["user"]["email"],
-            "password": user_payload["password"]
-        }
-
-        _, user_response_body = LoginUser.post_login_user(payload=payload)
-        token = user_response_body["token"]["access_token"]
         _, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=ANNOUNCEMENT_DATA)
         announcement_id = announcement_response_body["id"]
 
