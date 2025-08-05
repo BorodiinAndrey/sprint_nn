@@ -31,3 +31,6 @@ class TestPatchAnnouncement:
         )
 
         assert patch_status_code == 200
+        for key, expected in announcement_data.items():
+            actual = announcement_response_body.get(key)
+            assert actual == expected
