@@ -1,6 +1,6 @@
 import allure
-from data.create_announcement_data import announcement_data
-from data.patch_announcement_data import announcement_patch_data
+from data.create_announcement_data import ANNOUNCEMENT_DATA
+from data.patch_announcement_data import ANNOUNCEMENT_PATCH_DATA, PATCH_OTHER_USER_ANNOUNCEMENT_MESSAGE
 from methods.create_announcement import CreateAnnouncement
 from methods.create_user import CreateUser
 from methods.login_user import LoginUser
@@ -12,50 +12,45 @@ class TestPatchAnnouncement:
 
     @allure.title("Проверка успешного редактирования любого поля объявления")
     def test_patch_announcement(self, user_payload):
-        status_code, response_body = CreateUser.post_create_user(payload=user_payload)
+        _, response_body = CreateUser.post_create_user(payload=user_payload)
 
         payload = {
             "email": response_body["user"]["email"],
             "password": user_payload["password"]
         }
 
-        user_status_code, user_response_body = LoginUser.post_login_user(payload=payload)
+        _, user_response_body = LoginUser.post_login_user(payload=payload)
         token = user_response_body["token"]["access_token"]
-        announcement_status_code, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=announcement_data)
+        _, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=ANNOUNCEMENT_DATA)
         announcement_id = announcement_response_body["id"]
 
         patch_status_code, patch_response_body = PatchAnnouncement.patch_announcement(
             token=token,
-            data=announcement_patch_data,
+            data=ANNOUNCEMENT_PATCH_DATA,
             announcement_id=announcement_id
         )
 
         assert patch_status_code == 200
-        for key, expected in announcement_data.items():
+        for key, expected in ANNOUNCEMENT_DATA.items():
             actual = announcement_response_body.get(key)
             assert actual == expected
 
     @allure.title("Проверка редактирования объявления другого пользователя")
     def test_patch_announcement_for_other_user(self, user_payload):
-        status_code, response_body = CreateUser.post_create_user(payload=user_payload)
+        _, response_body_user_1 = CreateUser.post_create_user(payload=user_payload)
+        _, response_body_user_2 = CreateUser.post_create_user(payload=user_payload)
 
-        payload = {
-            "email": response_body["user"]["email"],
-            "password": user_payload["password"]
-        }
+        token_user_1 = response_body_user_1["token"]["access_token"]
+        token_user_2 = response_body_user_1["token"]["access_token"]
 
-        user_status_code, user_response_body = LoginUser.post_login_user(payload=payload)
-        token = user_response_body["token"]["access_token"]
-        announcement_status_code, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=announcement_data)
+        _, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token_user_1, data=ANNOUNCEMENT_DATA)
         announcement_id = announcement_response_body["id"]
 
         patch_status_code, patch_response_body = PatchAnnouncement.patch_announcement(
-            token=token,
-            data=announcement_patch_data,
+            token=token_user_2,
+            data=ANNOUNCEMENT_PATCH_DATA,
             announcement_id=announcement_id
         )
 
-        assert patch_status_code == 200
-        for key, expected in announcement_data.items():
-            actual = announcement_response_body.get(key)
-            assert actual == expected
+        assert patch_status_code == 401
+        assert patch_response_body["message"] == PATCH_OTHER_USER_ANNOUNCEMENT_MESSAGE

@@ -1,5 +1,5 @@
 import allure
-from data.create_announcement_data import announcement_data
+from data.create_announcement_data import ANNOUNCEMENT_DATA
 from methods.create_announcement import CreateAnnouncement
 from methods.create_user import CreateUser
 from methods.login_user import LoginUser
@@ -19,9 +19,9 @@ class TestCreateAnnouncement:
 
         _, user_response_body = LoginUser.post_login_user(payload=payload)
         token = user_response_body["token"]["access_token"]
-        announcement_status_code, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=announcement_data)
+        announcement_status_code, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=ANNOUNCEMENT_DATA)
 
         assert announcement_status_code == 201
-        for key, expected in announcement_data.items():
+        for key, expected in ANNOUNCEMENT_DATA.items():
             actual = announcement_response_body.get(key)
             assert actual == expected

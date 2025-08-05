@@ -1,4 +1,4 @@
-announcement_patch_data = {
+ANNOUNCEMENT_PATCH_DATA = {
     "name": "Жигули",
     "category": "Авто",
     "condition": "Новый",
@@ -7,4 +7,4 @@ announcement_patch_data = {
     "price": 9999
 }
 
-message = "Оффер не найден или у вас нет прав на его редактирование"
+PATCH_OTHER_USER_ANNOUNCEMENT_MESSAGE = "Оффер не найден или у вас нет прав на его редактирование"

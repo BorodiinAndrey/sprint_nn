@@ -1,4 +1,4 @@
-announcement_data = {
+ANNOUNCEMENT_DATA = {
     "name": "Машина",
     "category": "Авто",
     "condition": "Новый",

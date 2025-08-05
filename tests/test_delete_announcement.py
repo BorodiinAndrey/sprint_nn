@@ -1,6 +1,6 @@
 import allure
 
-from data.create_announcement_data import announcement_data
+from data.create_announcement_data import ANNOUNCEMENT_DATA
 from data.delete_announcement_data import DELETE_MESSAGE
 from methods.create_announcement import CreateAnnouncement
 from methods.create_user import CreateUser
@@ -22,7 +22,7 @@ class TestDeleteAnnouncement:
 
         _, user_response_body = LoginUser.post_login_user(payload=payload)
         token = user_response_body["token"]["access_token"]
-        _, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=announcement_data)
+        _, announcement_response_body = CreateAnnouncement.post_create_announcement(token=token, data=ANNOUNCEMENT_DATA)
         announcement_id = announcement_response_body["id"]
 
         delete_status_code, delete_response_body = DeleteAnnouncement.delete_announcement(token=token, announcement_id=announcement_id)
