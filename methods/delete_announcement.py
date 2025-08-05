@@ -1,10 +1,11 @@
 import requests
-from data.endpoints import BASE_URL, LOGIN_USER_URL, DELETE_ANNOUNCEMENT
+from data.endpoints import BASE_URL, DELETE_ANNOUNCEMENT
 
 
-class LoginUser:
+class DeleteAnnouncement:
 
     @staticmethod
-    def post_login_user(payload=None, id=None):
-        response = requests.post(f"{BASE_URL}{DELETE_ANNOUNCEMENT}{id}", json=payload)
+    def delete_announcement(token=None, announcement_id=None):
+        headers = {"Authorization": f"Bearer {token}"}
+        response = requests.post(f"{BASE_URL}{DELETE_ANNOUNCEMENT}{announcement_id}", headers=headers)
         return response.status_code, response.json()
